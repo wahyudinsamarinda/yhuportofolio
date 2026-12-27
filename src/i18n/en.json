@@ -1,0 +1,138 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "header": {
+    "available": "Available for new projects",
+    "busy": "Currently booked",
+    "themeLabel": "Theme",
+    "themeNavy": "Navy",
+    "themeBlack": "OLED",
+    "themeLight": "Light",
+    "languageLabel": "Language"
+  },
+  "hero": {
+    "ctaPrimary": "Start a Project",
+    "ctaSecondary": "Explore Work",
+    "featuredHeading": "FEATURED",
+    "featuredSub": "Core capabilities clients request most to move from idea to launch.",
+    "quickMessagePlaceholder": "Tell me about your website idea...",
+    "quickNote": "Typical reply under 24 hours via WhatsApp or Email.",
+    "accentWord": "Launch-Ready"
+  },
+  "projects": {
+    "sectionTitle": "Selected Work",
+    "sectionSubtitle": "Real case studies shipped quickly with clean architecture and room to scale.",
+    "filterAll": "All",
+    "filterWeb": "Websites",
+    "filterApp": "Web Apps",
+    "filterMvp": "MVP",
+    "filterAi": "AI",
+    "viewCaseStudy": "View Case Study",
+    "emptyTitle": "No projects in this category",
+    "emptyDesc": "Try another filter or publish a new project from the admin dashboard.",
+    "techStack": "Tech Stack",
+    "liveDemo": "Live Preview",
+    "sourceCode": "Repository",
+    "caseStudy": "Case Study Overview",
+    "outcome": "Key Outcome",
+    "closeSheet": "Close",
+    "dragHint": "Drag down to close",
+    "swipeHint": "Swipe to browse more work",
+    "refreshing": "Refreshing work...",
+    "pullToRefresh": "Pull to refresh",
+    "releaseToRefresh": "Release to reload",
+    "refreshed": "Projects refreshed"
+  },
+  "about": {
+    "sectionTitle": "How I Work",
+    "workflowTitle": "A clear path from concept to launch",
+    "step1Title": "1. Blueprint & Scope",
+    "step1Desc": "Clarify business goals, page structure, and feature priorities in one concise plan.",
+    "step2Title": "2. Mobile-First Build",
+    "step2Desc": "Accelerate execution with modern AI workflows while tuning touch ergonomics first.",
+    "step3Title": "3. Review & Deploy",
+    "step3Desc": "Line-by-line code review, security checks, performance pass, and clean production deploy.",
+    "downloadCv": "View Full Profile",
+    "connect": "Connect"
+  },
+  "updates": {
+    "sectionTitle": "Updates & Client Notes",
+    "sectionSubtitle": "Swipe any card left or right to dismiss it.",
+    "badgeUpdate": "Update",
+    "badgeTestimonial": "Testimonial",
+    "badgeLaunch": "Release",
+    "dismiss": "Dismiss",
+    "restoreAll": "Restore all notes",
+    "emptyTitle": "All cards have been dismissed"
+  },
+  "contact": {
+    "sectionTitle": "Quick Message",
+    "sectionSubtitle": "Share your website, dashboard, or MVP idea. Messages land directly in the admin inbox.",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "e.g., Alex Morgan",
+    "contactLabel": "Email / WhatsApp",
+    "contactPlaceholder": "+62 812xxxx or you@company.com",
+    "messageLabel": "Brief project note",
+    "messagePlaceholder": "Tell me about your website idea, timeline, or goals...",
+    "sendBtn": "Send Message",
+    "sendingBtn": "Sending...",
+    "successToast": "Message sent! Thanks for reaching out — I will reply shortly.",
+    "errorGeneric": "Please enter your name, contact, and a message of at least 10 characters.",
+    "fabLabel": "Let's Talk",
+    "sheetTitle": "Start a Quick Chat",
+    "whatsappCta": "Continue on WhatsApp"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "adminLink": "Admin Login",
+    "builtNote": "Mobile-first portfolio & CMS"
+  },
+  "admin": {
+    "loginTitle": "Portfolio Admin Panel",
+    "loginSubtitle": "Sign in to update profile details, avatar, featured services, projects, and inbox.",
+    "emailLabel": "Admin Email",
+    "passwordLabel": "Password",
+    "signInBtn": "Sign In to Dashboard",
+    "signingIn": "Verifying...",
+    "backToSite": "Back to Website",
+    "demoBadge": "Local Demo Mode",
+    "supabaseBadge": "Supabase Live",
+    "demoHintTitle": "Preview Demo Access",
+    "demoHintDesc": "Use these local preview credentials while Supabase environment variables are unset.",
+    "demoUseBtn": "Autofill Demo Credentials",
+    "saved": "Saved",
+    "saving": "Saving...",
+    "viewWeb": "View Site",
+    "logout": "Sign Out",
+    "themeSoftLight": "Soft Light",
+    "themeSoftDark": "Soft Dark",
+    "tabs": {
+      "profile": "Profile & Photo",
+      "pinned": "Featured",
+      "projects": "Projects",
+      "inbox": "Updates & Inbox"
+    },
+    "kpi": {
+      "projects": "Published",
+      "drafts": "Drafts",
+      "pinned": "Featured Cards",
+      "unread": "Unread Messages"
+    },
+    "avatar": {
+      "title": "Profile Photo",
+      "subtitle": "Auto 1:1 center crop & WebP compression (<150 KB). Max raw size 5 MB (JPG, PNG, WebP).",
+      "uploadBtn": "Change Photo",
+      "removeBtn": "Remove Photo",
+      "processing": "Cropping & compressing WebP...",
+      "updatedToast": "Profile photo updated",
+      "removedToast": "Profile photo removed (using initials)"
+    },
+    "resetDemo": "Reset Demo Data",
+    "resetConfirm": "Restore default profile, projects, featured cards, and messages?"
+  }
+}

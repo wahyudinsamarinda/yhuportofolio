@@ -1,0 +1,232 @@
+import type { PortfolioStoreState } from '../types/portfolio';
+
+export const SEED_PORTFOLIO: PortfolioStoreState = {
+  profile: {
+    id: 1,
+    full_name: 'Raka Pratama',
+    role_id: 'Vibe Coder & AI-Assisted Web Developer',
+    role_en: 'Vibe Coder & AI-Assisted Web Developer',
+    headline_id: 'Ubah Ide Bisnis Jadi Website Siap Pakai—Lebih Cepat & Terukur.',
+    headline_en: 'Turn Your Ideas Into Launch-Ready Websites—Faster & Built to Scale.',
+    subheadline_id:
+      'Vibe Coder & AI-Assisted Web Developer. Saya menggabungkan kecepatan pengembangan berbasis AI dengan disiplin arsitektur kode modern untuk membangun website, aplikasi bisnis, dan landing page yang cepat, rapi, dan mudah dikembangkan.',
+    subheadline_en:
+      'Vibe Coder & AI-Assisted Web Developer. I combine AI-accelerated engineering with clean, modern web architecture to ship fast, polished websites, custom apps, and high-converting landing pages.',
+    bio_id:
+      'Menggunakan AI dalam pengembangan web bukan berarti mengorbankan kualitas. Setiap proyek dimulai dari blueprint arsitektur yang jelas, desain antarmuka yang fokus pada pengalaman pengguna di HP maupun desktop, lalu direview baris demi baris agar aman, cepat dimuat, dan mudah Anda kelola sendiri melalui panel admin.',
+    bio_en:
+      'Building with AI never means cutting corners. Every project starts with a clear system blueprint and mobile-first UX, accelerated with modern AI tooling, then carefully reviewed and structured for speed, security, and effortless content management.',
+    avatar_url: null,
+    avatar_path: null,
+    is_available: true,
+    location: 'Jakarta & Remote',
+    email: 'halo@rakapratama.dev',
+    whatsapp: '6281234567890',
+    github_url: 'https://github.com',
+    linkedin_url: 'https://linkedin.com',
+    cv_url: 'https://github.com',
+    updated_at: '2026-12-20T09:00:00.000Z',
+  },
+  pinned_items: [
+    {
+      id: 'pin-1',
+      sort_order: 1,
+      title_id: 'Website Company & Portofolio',
+      title_en: 'Company & Portfolio Sites',
+      desc_id: 'Cepat, responsif, dan SEO-ready',
+      desc_en: 'Fast, responsive, SEO-ready',
+    },
+    {
+      id: 'pin-2',
+      sort_order: 2,
+      title_id: 'Aplikasi Web & Dashboard',
+      title_en: 'Web Apps & Dashboards',
+      desc_id: 'Kasir, booking, portal & admin CMS',
+      desc_en: 'POS, booking, portals & CMS',
+    },
+    {
+      id: 'pin-3',
+      sort_order: 3,
+      title_id: 'Prototype Cepat (MVP)',
+      title_en: 'Rapid MVP Prototyping',
+      desc_id: 'Validasi ide dalam hitungan hari',
+      desc_en: 'Validate ideas in days, not months',
+    },
+    {
+      id: 'pin-4',
+      sort_order: 4,
+      title_id: 'Optimasi Mobile-First',
+      title_en: 'Mobile-First UX',
+      desc_id: 'Rasa aplikasi di layar HP',
+      desc_en: 'App-like feel on every phone',
+    },
+    {
+      id: 'pin-5',
+      sort_order: 5,
+      title_id: 'Integrasi AI & Otomasi',
+      title_en: 'AI & Automation',
+      desc_id: 'Form pintar, chatbot & workflow',
+      desc_en: 'Smart forms, bots & workflows',
+    },
+    {
+      id: 'pin-6',
+      sort_order: 6,
+      title_id: 'Kode Bersih & Aman',
+      title_en: 'Clean & Secure Code',
+      desc_id: 'Auth, database & standar deploy',
+      desc_en: 'Auth, database & production deploy',
+    },
+  ],
+  projects: [
+    {
+      id: 'proj-kasirkilat',
+      slug: 'kasirkilat-pos',
+      sort_order: 1,
+      category: 'app',
+      is_featured: true,
+      is_published: true,
+      cover_url: null,
+      cover_path: null,
+      cover_variant: 'fintech',
+      title_id: 'KasirKilat — Web App Kasir & Stok UMKM',
+      title_en: 'KasirKilat — Retail POS & Inventory Web App',
+      summary_id:
+        'Dashboard kasir mobile-first untuk 4 cabang kedai kopi dengan cetak struk instan, stok real-time, dan rekap harian otomatis.',
+      summary_en:
+        'Mobile-first POS and inventory dashboard built for a 4-branch coffee shop chain with instant receipts and daily closing reports.',
+      case_study_id:
+        'Pemilik kedai sebelumnya mencatat pesanan secara manual sehingga selisih stok sering terjadi di akhir minggu. Dengan alur blueprint terukur dan akselerasi AI, versi MVP siap pakai selesai dalam 12 hari.\n\nFitur utama meliputi antarmuka kasir satu tangan di layar HP, sinkronisasi stok lintas cabang, ekspor laporan bulanan CSV, serta kontrol hak akses antara kasir dan pemilik usaha.',
+      case_study_en:
+        'The cafe owners previously tracked orders on spreadsheets, causing weekly stock mismatches. Using a clear blueprint and AI-assisted build cycle, the launch-ready MVP shipped in 12 days.\n\nKey capabilities include one-handed mobile checkout, multi-branch inventory sync, monthly CSV exports, and clean role separation between cashiers and owners.',
+      metrics_id: 'Selesai dalam 12 hari · Waktu checkout turun 54% di layar HP',
+      metrics_en: 'Shipped in 12 days · Mobile checkout time reduced by 54%',
+      tech_stack: ['React', 'TypeScript', 'Tailwind', 'Supabase'],
+      live_url: 'https://example.com/kasirkilat',
+      repo_url: 'https://github.com/example/kasirkilat-pos',
+      created_at: '2026-11-18T10:00:00.000Z',
+    },
+    {
+      id: 'proj-ruangstudio',
+      slug: 'ruangstudio-booking',
+      sort_order: 2,
+      category: 'web',
+      is_featured: true,
+      is_published: true,
+      cover_url: null,
+      cover_path: null,
+      cover_variant: 'commerce',
+      title_id: 'RuangStudio — Portal Booking Studio Foto',
+      title_en: 'RuangStudio — Photo Studio Booking Portal',
+      summary_id:
+        'Website profil dan sistem reservasi slot jam studio dengan konfirmasi WhatsApp otomatis dan galeri karya responsif.',
+      summary_en:
+        'Portfolio website and hourly studio booking flow with automated WhatsApp confirmations and fast mobile gallery.',
+      case_study_id:
+        'RuangStudio membutuhkan website yang tampil premium di Instagram browser sekaligus mempermudah klien mengecek jadwal kosong tanpa menunggu admin membalas chat.\n\nHasilnya adalah alur booking 3 langkah berbasis bottom sheet, kalender slot real-time, halaman galeri berkecepatan tinggi, serta panel admin sederhana untuk mengunci jadwal maintenance.',
+      case_study_en:
+        'RuangStudio needed a refined site inside Instagram in-app browsers so clients could verify open slots without waiting for manual replies.\n\nThe solution combines a 3-step bottom-sheet booking flow, live slot availability, fast mobile galleries, and a minimal admin panel for blocking studio maintenance hours.',
+      metrics_id: '+41% booking mandiri dalam 6 minggu setelah rilis',
+      metrics_en: '+41% self-serve bookings within 6 weeks of launch',
+      tech_stack: ['Vite', 'Framer Motion', 'Zod', 'Tailwind'],
+      live_url: 'https://example.com/ruangstudio',
+      repo_url: 'https://github.com/example/ruangstudio-booking',
+      created_at: '2026-10-04T08:30:00.000Z',
+    },
+    {
+      id: 'proj-draftflow',
+      slug: 'draftflow-ai-mvp',
+      sort_order: 3,
+      category: 'ai',
+      is_featured: true,
+      is_published: true,
+      cover_url: null,
+      cover_path: null,
+      cover_variant: 'workflow',
+      title_id: 'DraftFlow — Otomasi Proposal & Intake Klien',
+      title_en: 'DraftFlow — AI Client Intake & Proposal MVP',
+      summary_id:
+        'MVP SaaS internal yang merangkum kebutuhan klien dari form pintar menjadi draf ruang lingkup kerja dan estimasi jadwal.',
+      summary_en:
+        'Internal SaaS MVP turning smart intake forms into structured project scope briefs and timeline estimates.',
+      case_study_id:
+        'Tim agensi kecil menghabiskan berjam-jam tiap minggu menyusun draf proposal berulang. DraftFlow dirancang sebagai prototipe cepat untuk menguji alur kerja otomatis sebelum investasi pengembangan penuh.\n\nFormulir multi-tahap dengan validasi ketat langsung menyusun ringkasan proyek terstruktur, menyimpan riwayat klien, dan memungkinkan editor menyesuaikan bahasa ID/EN.',
+      case_study_en:
+        'A boutique agency spent hours weekly rewriting repetitive proposal drafts. DraftFlow shipped as a lean MVP to validate automated intake before committing to full platform development.\n\nValidated multi-step forms produce clean structured briefs, archive client history, and let editors toggle between Indonesian and English copy.',
+      metrics_id: 'Hemat 6 jam/minggu per project manager',
+      metrics_en: 'Saved 6 hours/week per project manager',
+      tech_stack: ['React', 'TypeScript', 'Node.js', 'AI API'],
+      live_url: 'https://example.com/draftflow',
+      repo_url: 'https://github.com/example/draftflow-mvp',
+      created_at: '2026-09-12T14:15:00.000Z',
+    },
+    {
+      id: 'proj-katalog-draft',
+      slug: 'katalog-arsitektur-mvp',
+      sort_order: 4,
+      category: 'mvp',
+      is_featured: false,
+      is_published: false,
+      cover_url: null,
+      cover_path: null,
+      cover_variant: 'editorial',
+      title_id: 'BimaArsitek — Katalog Proyek (Draft)',
+      title_en: 'BimaArsitek — Architecture Index (Draft)',
+      summary_id:
+        'Draft studi kasus untuk firma arsitektur residensial dengan indeks proyek dwibahasa dan lembar spesifikasi material.',
+      summary_en:
+        'Draft case study for a residential architecture firm with bilingual project indexing and material spec sheets.',
+      case_study_id: 'Masih dalam tahap kurasi foto bersama klien sebelum dipublikasikan.',
+      case_study_en: 'Currently curating photography with the client before going live.',
+      metrics_id: 'Tahap review konten',
+      metrics_en: 'In content review',
+      tech_stack: ['React', 'Tailwind', 'Supabase'],
+      live_url: '',
+      repo_url: '',
+      created_at: '2026-12-01T11:00:00.000Z',
+    },
+  ],
+  updates_feed: [
+    {
+      id: 'upd-1',
+      badge_type: 'testimonial',
+      author_name: 'Nadia Kusuma',
+      author_role: 'Co-Founder, RuangStudio',
+      content_id:
+        '“Prosesnya cepat tapi tetap rapi. Jadwal studio yang tadinya penuh chat manual sekarang langsung masuk tertata dan enak dibuka lewat HP.”',
+      content_en:
+        '“Fast turnaround without sacrificing polish. Studio bookings moved from messy chat threads into a clean mobile flow.”',
+      is_active: true,
+      created_at: '2026-12-10T08:00:00.000Z',
+    },
+    {
+      id: 'upd-2',
+      badge_type: 'launch',
+      author_name: 'Raka Pratama',
+      author_role: 'Update Ketersediaan',
+      content_id:
+        'Slot pengerjaan Januari 2027 masih terbuka untuk 2 proyek website perusahaan atau MVP aplikasi web. Diskusi awal gratis 20 menit.',
+      content_en:
+        'January 2027 calendar has 2 open slots for company websites or web app MVPs. Complimentary 20-minute scoping call available.',
+      is_active: true,
+      created_at: '2026-12-18T12:00:00.000Z',
+    },
+  ],
+  messages: [
+    {
+      id: 'msg-1',
+      sender_name: 'Dimas Saputra',
+      sender_contact: '081298765432',
+      body: 'Halo Raka, kami butuh landing page dan dashboard booking sederhana untuk klinik gigi di Bandung. Bisa diskusi estimasi waktu?',
+      is_read: false,
+      created_at: '2026-12-22T09:15:00.000Z',
+    },
+    {
+      id: 'msg-2',
+      sender_name: 'Clara Wijaya',
+      sender_contact: 'clara@nusantararoasters.id',
+      body: 'Interested in a bilingual company profile with an easy CMS panel our marketing team can edit weekly.',
+      is_read: true,
+      created_at: '2026-12-19T14:40:00.000Z',
+    },
+  ],
+};

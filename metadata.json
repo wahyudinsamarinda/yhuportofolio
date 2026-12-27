@@ -1,0 +1,6 @@
+{
+  "name": "PortfolioCraft — Vibe Coder Portfolio & CMS",
+  "description": "Mobile-first bilingual (ID | EN) portfolio website with 3 public themes, 8 native-like mobile interactions, and a soft single-owner CMS admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

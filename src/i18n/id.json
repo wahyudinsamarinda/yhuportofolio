@@ -1,0 +1,138 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "projects": "Proyek",
+    "services": "Layanan",
+    "about": "Tentang",
+    "contact": "Kontak"
+  },
+  "header": {
+    "available": "Tersedia untuk proyek baru",
+    "busy": "Jadwal proyek penuh",
+    "themeLabel": "Tema",
+    "themeNavy": "Navy",
+    "themeBlack": "OLED",
+    "themeLight": "Light",
+    "languageLabel": "Bahasa"
+  },
+  "hero": {
+    "ctaPrimary": "Diskusi Proyek",
+    "ctaSecondary": "Lihat Karya",
+    "featuredHeading": "DISEMATKAN",
+    "featuredSub": "Fokus layanan yang paling sering dibutuhkan klien untuk meluncur lebih cepat.",
+    "quickMessagePlaceholder": "Ceritakan ide website Anda...",
+    "quickNote": "Balasan rata-rata < 24 jam via WhatsApp atau Email.",
+    "accentWord": "Siap Pakai"
+  },
+  "projects": {
+    "sectionTitle": "Karya Pilihan",
+    "sectionSubtitle": "Studi kasus nyata yang dibangun cepat dengan arsitektur modern dan siap dikembangkan.",
+    "filterAll": "Semua",
+    "filterWeb": "Website",
+    "filterApp": "Aplikasi",
+    "filterMvp": "MVP",
+    "filterAi": "AI",
+    "viewCaseStudy": "Lihat Studi Kasus",
+    "emptyTitle": "Belum ada proyek di kategori ini",
+    "emptyDesc": "Coba pilih kategori lain atau tambahkan karya baru lewat panel admin.",
+    "techStack": "Teknologi",
+    "liveDemo": "Live Preview",
+    "sourceCode": "Repositori",
+    "caseStudy": "Ringkasan Studi Kasus",
+    "outcome": "Dampak Utama",
+    "closeSheet": "Tutup",
+    "dragHint": "Tarik ke bawah untuk menutup",
+    "swipeHint": "Geser untuk melihat karya lainnya",
+    "refreshing": "Memperbarui karya...",
+    "pullToRefresh": "Tarik untuk menyegarkan",
+    "releaseToRefresh": "Lepas untuk memuat ulang",
+    "refreshed": "Daftar proyek diperbarui"
+  },
+  "about": {
+    "sectionTitle": "Cara Kerja & Prinsip",
+    "workflowTitle": "Alur singkat dari ide ke peluncuran",
+    "step1Title": "1. Blueprint & Scope",
+    "step1Desc": "Merumuskan tujuan bisnis, struktur halaman, dan prioritas fitur dalam satu rencana jelas.",
+    "step2Title": "2. Build Mobile-First",
+    "step2Desc": "Akselerasi pengembangan dengan AI modern sambil menjaga desain tetap nyaman di layar HP.",
+    "step3Title": "3. Review & Deploy",
+    "step3Desc": "Audit kode baris demi baris, validasi keamanan, uji performa, lalu siap online.",
+    "downloadCv": "Lihat Profil Lengkap",
+    "connect": "Terhubung"
+  },
+  "updates": {
+    "sectionTitle": "Update & Kata Klien",
+    "sectionSubtitle": "Geser kartu ke kiri atau kanan untuk menyembunyikan sementara.",
+    "badgeUpdate": "Update",
+    "badgeTestimonial": "Testimoni",
+    "badgeLaunch": "Rilis",
+    "dismiss": "Tutup",
+    "restoreAll": "Tampilkan kembali semua",
+    "emptyTitle": "Semua kartu telah disembunyikan"
+  },
+  "contact": {
+    "sectionTitle": "Pesan Cepat",
+    "sectionSubtitle": "Ceritakan ide website, aplikasi bisnis, atau MVP Anda. Pesan masuk langsung ke kotak masuk admin.",
+    "nameLabel": "Nama Anda",
+    "namePlaceholder": "Misal: Raka Pratama",
+    "contactLabel": "Email / WhatsApp",
+    "contactPlaceholder": "0812xxxx atau nama@bisnis.com",
+    "messageLabel": "Cerita singkat proyek",
+    "messagePlaceholder": "Ceritakan ide website Anda, target waktu, atau referensi...",
+    "sendBtn": "Kirim Pesan",
+    "sendingBtn": "Mengirim...",
+    "successToast": "Pesan terkirim! Terima kasih, saya akan segera membalas.",
+    "errorGeneric": "Mohon lengkapi nama, kontak, dan pesan minimal 10 karakter.",
+    "fabLabel": "Chat",
+    "sheetTitle": "Diskusi Proyek Cepat",
+    "whatsappCta": "Lanjut via WhatsApp"
+  },
+  "footer": {
+    "rights": "Hak cipta dilindungi.",
+    "adminLink": "Masuk Admin",
+    "builtNote": "Mobile-first portfolio & CMS"
+  },
+  "admin": {
+    "loginTitle": "Panel Admin Portfolio",
+    "loginSubtitle": "Masuk untuk memperbarui profil, foto, layanan, proyek, dan pesan masuk.",
+    "emailLabel": "Email Admin",
+    "passwordLabel": "Kata Sandi",
+    "signInBtn": "Masuk Dashboard",
+    "signingIn": "Memverifikasi...",
+    "backToSite": "Kembali ke Website",
+    "demoBadge": "Local Demo Mode",
+    "supabaseBadge": "Supabase Live",
+    "demoHintTitle": "Akses Demo Preview",
+    "demoHintDesc": "Gunakan kredensial lokal ini selama variabel Supabase belum diisi.",
+    "demoUseBtn": "Isi Otomatis Kredensial Demo",
+    "saved": "Tersimpan",
+    "saving": "Menyimpan...",
+    "viewWeb": "Lihat Web",
+    "logout": "Keluar",
+    "themeSoftLight": "Soft Light",
+    "themeSoftDark": "Soft Dark",
+    "tabs": {
+      "profile": "Profil & Foto",
+      "pinned": "Sorotan",
+      "projects": "Proyek",
+      "inbox": "Update & Pesan"
+    },
+    "kpi": {
+      "projects": "Proyek Tayang",
+      "drafts": "Draft Proyek",
+      "pinned": "Sorotan Aktif",
+      "unread": "Pesan Belum Dibaca"
+    },
+    "avatar": {
+      "title": "Foto Profil",
+      "subtitle": "Otomatis crop 1:1 dari tengah & kompres WebP (<150 KB). Maksimal 5 MB (JPG, PNG, WebP).",
+      "uploadBtn": "Ganti Foto",
+      "removeBtn": "Hapus Foto",
+      "processing": "Memotong & mengompres WebP...",
+      "updatedToast": "Foto profil diperbarui",
+      "removedToast": "Foto profil dihapus (kembali ke inisial)"
+    },
+    "resetDemo": "Reset Data Demo",
+    "resetConfirm": "Kembalikan seluruh data profil, proyek, dan pesan ke contoh awal?"
+  }
+}

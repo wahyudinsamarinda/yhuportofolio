@@ -1,0 +1,493 @@
+================================================================================
+MASTER BLUEPRINT: WEBSITE PORTOFOLIO VIBE CODER (MOBILE-FIRST + SOFT CMS)
+Stack Target: React + Vite + TypeScript + Tailwind CSS (Siap Google AI Studio & GitHub)
+Backend Opsional: Supabase (PostgreSQL + Auth + Storage) | Fallback: LocalStorage Demo Mode
+================================================================================
+
+DAFTAR ISI:
+1. Ringkasan Konsep & Fitur Utama
+2. Design System (Public Multi-Theme + Soft Dashboard + Tipografi Elegan)
+3. Spesifikasi 8 Efek Interaksi Mobile-First (Publik & Admin)
+4. Sistem 2 Bahasa (ID | EN) & Seed Copywriting Siap Tayang
+5. Arsitektur Folder & Aturan Kebersihan GitHub
+6. Mekanisme Login Admin & Upload Foto Profil (Crop 1:1 + WebP)
+7. Skema Database & Security Policy (Supabase SQL Siap Eksekusi)
+8. Prompt Master Siap Tempel ke Google AI Studio (Mode Build/App)
+9. Checklist Aman Deploy ke GitHub & Hosting (Vercel/Netlify)
+
+
+================================================================================
+1. RINGKASAN KONSEP & FITUR UTAMA
+================================================================================
+Aplikasi web portofolio "Single-Owner CMS" untuk seorang Vibe Coder, Programmer,
+atau AI-Assisted Web Developer dengan fitur:
+- Tampilan Mobile-First rasa aplikasi native (8 efek interaksi dari blueprint visual).
+- 3 Mode Tema Publik: Navy Glow (default blueprint), Black Mode (OLED #000000), Soft Light.
+- 2 Mode Tema Dashboard Admin: Soft Light (default, tenang & elegan) & Soft Dark.
+- 2 Bahasa (Indonesia & Inggris / ID | EN) untuk UI statis dan seluruh data dinamis.
+- Login Admin (/admin/login) terproteksi untuk memperbarui profil, layanan, proyek,
+  testimoni/update, dan membaca kotak masuk pesan klien.
+- Fitur Upload & Ganti Foto Orang (Profil) dengan crop rasio 1:1 dan kompresi WebP.
+- Dual Data Mode:
+  * Local Demo Mode (otomatis aktif di preview Google AI Studio tanpa perlu env).
+  * Supabase Mode (otomatis aktif begitu VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY diisi).
+
+
+================================================================================
+2. DESIGN SYSTEM: WARNA SOFT, BLACK MODE OLED & FONT ELEGAN
+================================================================================
+
+--- A. TIPOGRAFI (Google Fonts) ---
+- Judul & Nama       : "Plus Jakarta Sans" (500, 600, 700, tracking -0.02em)
+- Teks UI & Paragraf : "Inter" (400, 500, 600, tabular-nums untuk angka & urutan)
+- Tag Teknis / Slug  : "JetBrains Mono" (400, 500, 11–12px, dipakai hemat)
+- Aksen Editorial    : "Instrument Serif" (italic, opsional untuk 1–2 kata kunci di hero)
+
+--- B. HALAMAN PUBLIK: 3 TEMA ---
+1. Navy (Default Blueprint — Deep Navy Radial Glow):
+   --bg-edge: #040812;
+   --bg-mid: #0a1633;
+   --bg-glow: #122759;
+   --surface-card: rgba(15, 25, 46, 0.65);
+   --surface-border: rgba(148, 163, 184, 0.18);
+   --surface-blur: blur(16px);
+   --accent-blue: #3b82f6;
+   --accent-blue-strong: #2563eb;
+   --accent-glow: rgba(59, 130, 246, 0.35);
+   --text-primary: #ffffff;
+   --text-secondary: #cbd5e1;
+   --text-muted: #64748b;
+
+2. Black Mode (Pitch Black OLED):
+   --bg-edge: #000000;
+   --bg-mid: #030406;
+   --bg-glow: #0b1a3d;
+   --surface-card: rgba(12, 14, 20, 0.88);
+   --surface-border: rgba(142, 161, 250, 0.18);
+   --accent-blue: #7088f5;
+   --accent-glow: rgba(112, 136, 245, 0.42);
+   --text-primary: #f8fafc;
+   --text-secondary: #b6c2d2;
+   --text-muted: #64748b;
+
+3. Light Mode (Soft Pearl):
+   --bg-edge: #f8fafc;
+   --bg-mid: #eef2ff;
+   --bg-glow: #dbeafe;
+   --surface-card: rgba(255, 255, 255, 0.78);
+   --surface-border: rgba(15, 23, 42, 0.10);
+   --accent-blue: #2563eb;
+   --text-primary: #0f172a;
+   --text-secondary: #334155;
+   --text-muted: #64748b;
+
+--- C. DASHBOARD ADMIN: SOFT ELEGANT STYLE ---
+1. Soft Light (Default saat Admin Login):
+   --bg-canvas: #f6f7fb;         (Putih mutiara lembut, nyaman di mata)
+   --bg-card: #ffffff;
+   --bg-card-subtle: #f1f3f9;    (Area input & preview foto)
+   --border-soft: #e6e9f2;
+   --accent: #637ae8;            (Soft periwinkle blue)
+   --accent-hover: #5268d6;
+   --accent-tint: #eef1fd;       (Background tab aktif & pill lembut)
+   --text-main: #1e2433;         (Charcoal halus)
+   --text-body: #556077;
+   --text-muted: #8b95ab;
+   --ok-bg: #e7f6ef;      --ok-text: #1f7a58;      (Sage mint)
+   --warn-bg: #fdf4e4;    --warn-text: #9c6719;    (Warm sand)
+   --danger-bg: #fdeeee;  --danger-text: #b2454c;  (Soft rose)
+   --shadow-soft: 0 8px 28px -10px rgba(30, 36, 51, 0.07);
+   --radius-card: 18px;
+
+2. Soft Dark (Nyaman dipakai malam):
+   --bg-canvas: #12151e;
+   --bg-card: #191d29;
+   --bg-card-subtle: #202534;
+   --border-soft: #272d3f;
+   --accent: #8ea1fa;
+   --accent-tint: rgba(142, 161, 250, 0.14);
+   --text-main: #edf0f7;
+   --text-body: #b0b8cb;
+   --text-muted: #78829a;
+   --ok-bg: rgba(52, 179, 130, 0.14);    --ok-text: #6ed4ab;
+   --warn-bg: rgba(235, 176, 75, 0.14);   --warn-text: #f0c778;
+   --danger-bg: rgba(232, 108, 117, 0.14); --danger-text: #f29ca2;
+
+
+================================================================================
+3. PEMETAAN 8 EFEK INTERAKSI MOBILE-FIRST (PUBLIK & ADMIN)
+================================================================================
+
+1. Bottom sheet
+   - Publik : Panel detail studi kasus proyek, pratinjau galeri, atau form kontak cepat.
+   - Admin  : Form cepat Edit Proyek & pratinjau crop foto profil di layar HP.
+   - Teknis : translateY(100%) -> 0 di atas backdrop blur, grabber handle pil di atas,
+              drag-to-close dengan spring Framer Motion.
+
+2. Bottom navigation
+   - Publik : Fixed dock bawah (Home, Proyek, Layanan, Tentang, Kontak) dengan safe-area.
+   - Admin  : Tab (Profil & Foto, Sorotan, Proyek, Pesan, Keluar).
+   - Teknis : Framer Motion layoutId untuk indikator pill aktif; di desktop (>=1024px)
+              berubah menjadi navigasi atas (publik) atau soft sidebar kiri (admin).
+
+3. Scroll snap
+   - Publik : Carousel horizontal kartu proyek unggulan & slider testimoni.
+   - Admin  : Pratinjau urutan kartu proyek sebelum dipublikasikan.
+   - Teknis : scroll-snap-type: x mandatory, scroll-snap-align: start, peek ~15% kartu
+              berikutnya. Di desktop melebar menjadi grid 2–3 kolom.
+
+4. Swipe to dismiss
+   - Publik : Kartu update/pengumuman & notifikasi toast sukses kirim pesan.
+   - Admin  : Arsip/hapus pesan klien masuk atau menutup toast "Foto diperbarui".
+   - Teknis : Framer Motion drag="x"; melewati ambang >35% lebar kartu maka slide keluar
+              dengan rotasi halus, opacity -> 0, dan tinggi celah menutup mulus.
+
+5. Pull to refresh
+   - Publik : Memuat ulang daftar proyek terbaru & status ketersediaan.
+   - Admin  : Menyegarkan kotak masuk pesan klien saat dibuka lewat HP.
+   - Teknis : Aktif hanya saat scrollTop === 0, efek rubber-band damping, ikon lingkaran
+              panah biru berputar di ambang ~64px. Set overscroll-behavior-y: contain.
+
+6. Skeleton loading
+   - Publik : Placeholder saat berpindah bahasa ID/EN atau menerapkan filter proyek.
+   - Admin  : Placeholder saat foto profil sedang dikompresi, di-upload, atau disimpan.
+   - Teknis : Blok menyerupai layout kartu asli dengan shimmer diagonal halus ~1.4s.
+
+7. Floating action btn (FAB)
+   - Publik : Tombol bulat mengambang kanan bawah menuju WhatsApp / form "Hire Me".
+   - Admin  : Tombol "+ Proyek" mengambang untuk menambah karya baru dari HP.
+   - Teknis : position: fixed; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)).
+
+8. Sticky header
+   - Publik : Logo/avatar, status tersedia, toggle ID|EN, toggle tema (Navy/Black/Light).
+   - Admin  : Judul panel aktif, indikator "Saved", tautan cepat "Lihat Web".
+   - Teknis : Transparan di posisi atas, lalu berubah glassmorphism + border tipis saat
+              scrollY > 24px.
+
+Catatan Performa & Aksesibilitas:
+- Animasikan hanya transform dan opacity.
+- Hormati @media (prefers-reduced-motion: reduce).
+- Beri kontras fokus (:focus-visible) untuk navigasi keyboard.
+
+
+================================================================================
+4. SISTEM 2 BAHASA (ID | EN) & COPYWRITING SIAP TAYANG
+================================================================================
+
+Mekanisme:
+- Teks antarmuka statis disimpan di src/i18n/id.json dan src/i18n/en.json.
+- Data dinamis dari database memakai kolom berpasangan (*_id dan *_en).
+- Fallback cerdas: jika *_en kosong, tampilkan *_id agar kartu tidak pernah kosong.
+
+--- HERO SECTION ---
+[ID]
+- Headline    : Ubah Ide Bisnis Jadi Website Siap Pakai—Lebih Cepat & Terukur.
+- Subheadline : Vibe Coder & AI-Assisted Web Developer. Saya menggabungkan kecepatan
+                pengembangan berbasis AI dengan disiplin arsitektur kode modern untuk
+                membangun website, aplikasi bisnis, dan landing page yang cepat, rapi,
+                dan mudah dikembangkan.
+- CTA Utama   : Diskusi Proyek
+- CTA Sekunder: Lihat Karya
+
+[EN]
+- Headline    : Turn Your Ideas Into Launch-Ready Websites—Faster & Built to Scale.
+- Subheadline : Vibe Coder & AI-Assisted Web Developer. I combine AI-accelerated
+                engineering with clean, modern web architecture to ship fast, polished
+                websites, custom apps, and high-converting landing pages.
+- CTA Utama   : Start a Project
+- CTA Sekunder: Explore Work
+
+--- KARTU DISEMATKAN / FEATURED (Grid 2 Kolom Bernomor Biru 1–6) ---
+1. [ID] Website Company & Portofolio — Cepat, responsif, dan SEO-ready
+   [EN] Company & Portfolio Sites — Fast, responsive, SEO-ready
+2. [ID] Aplikasi Web & Dashboard — Kasir, booking, portal & admin CMS
+   [EN] Web Apps & Dashboards — POS, booking, portals & CMS
+3. [ID] Prototype Cepat (MVP) — Validasi ide dalam hitungan hari
+   [EN] Rapid MVP Prototyping — Validate ideas in days, not months
+4. [ID] Optimasi Mobile-First — Rasa aplikasi di layar HP
+   [EN] Mobile-First UX — App-like feel on every phone
+5. [ID] Integrasi AI & Otomasi — Form pintar, chatbot & workflow
+   [EN] AI & Automation — Smart forms, bots & workflows
+6. [ID] Kode Bersih & Aman — Auth, database & standar deploy
+   [EN] Clean & Secure Code — Auth, database & production deploy
+
+--- TENTANG / CARA KERJA ---
+[ID] Menggunakan AI dalam pengembangan web bukan berarti mengorbankan kualitas. Setiap
+     proyek dimulai dari blueprint arsitektur yang jelas, desain antarmuka yang fokus
+     pada pengalaman pengguna di HP maupun desktop, lalu direview baris demi baris agar
+     aman, cepat dimuat, dan mudah Anda kelola sendiri melalui panel admin.
+[EN] Building with AI never means cutting corners. Every project starts with a clear
+     system blueprint and mobile-first UX, accelerated with modern AI tooling, then
+     carefully reviewed and structured for speed, security, and effortless content
+     management.
+
+--- MICRO-COPY ---
+- Status Badge (Sticky Header): "Tersedia untuk proyek baru" / "Available for new projects"
+- Quick Message Bar           : "Ceritakan ide website Anda..." / "Tell me about your website idea..."
+- Floating Action Button (FAB): "Chat" / "Let's Talk"
+
+
+================================================================================
+5. ARSITEKTUR FOLDER (REACT + VITE + TYPESCRIPT)
+================================================================================
+src/
+├── App.tsx
+├── main.tsx
+├── index.css                 # Token CSS 3 tema publik + 2 tema soft dashboard
+├── types/portfolio.ts        # Shared TypeScript interfaces
+├── i18n/                     # id.json, en.json, LanguageContext.tsx
+├── context/                  # ThemeContext.tsx, AuthContext.tsx, DataContext.tsx
+├── data/seed.ts              # Default bilingual copywriting & 3 proyek contoh
+├── lib/
+│   ├── supabase.ts           # Aman: export null jika env kosong (aktif Demo Mode)
+│   ├── imageUtils.ts         # Client-side crop 1:1 & kompresi WebP
+│   └── validators.ts         # Skema validasi Zod
+├── components/
+│   ├── mobile-ui/            # 8 komponen efek blueprint reusable
+│   ├── public/               # Hero, PinnedCard, ProjectCarousel, UpdatesFeed, QuickMessageBar
+│   └── admin/                # SoftSidebar, AvatarUploader, ProjectSheet, InboxList
+└── pages/
+    ├── PortfolioPage.tsx
+    ├── AdminLoginPage.tsx
+    └── AdminDashboardPage.tsx
+
+File root wajib untuk GitHub & Deploy:
+- .env.example   (VITE_SUPABASE_URL=, VITE_SUPABASE_ANON_KEY=)
+- .gitignore     (sertakan .env, .env.local, node_modules, dist)
+- vercel.json    (SPA rewrite rule ke /index.html agar refresh /admin tidak 404)
+- README.md      (panduan jalan lokal, koneksi Supabase, dan deploy GitHub)
+
+
+================================================================================
+6. MEKANISME LOGIN ADMIN & UPLOAD FOTO PROFIL
+================================================================================
+
+A. Login & Keamanan:
+- Rute /admin/login diakses melalui ikon kunci kecil di footer publik (hero tetap bersih).
+- Gunakan mode Demo Auth (LocalStorage) saat preview di AI Studio tanpa env; sembunyikan
+  petunjuk akun demo otomatis saat sudah terhubung ke Supabase asli.
+- Di produksi (Supabase): buat 1 akun admin lewat Dashboard, masukkan user_id ke tabel
+  public.admins, lalu matikan "Enable sign ups" publik.
+- Quick Message Bar dilengkapi hidden honeypot field untuk mencegah bot spam.
+
+B. Upload Foto Orang (Avatar):
+1. Validasi format hanya JPG, PNG, WebP (maksimal ukuran awal 5 MB).
+2. Crop otomatis rasio 1:1 dari tengah menggunakan Canvas browser agar wajah pas di bingkai.
+3. Kompresi otomatis ke format WebP (~600–800px, target ringan <150 KB).
+4. Demo Mode: simpan dataURL terkompresi di LocalStorage.
+   Supabase Mode: upload ke bucket Storage "avatars" dengan nama unik (avatar-<timestamp>.webp),
+   simpan URL baru ke tabel profile, lalu hapus file avatar_path lama agar hemat storage.
+5. Fallback elegan: jika foto belum di-upload, tampilkan lingkaran gradasi lembut + inisial nama.
+
+
+================================================================================
+7. SKEMA DATABASE & SECURITY POLICY (SUPABASE SQL SIAP EKSEKUSI)
+================================================================================
+
+-- 1. Daftar Admin (Single-Owner Security)
+create table public.admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz default now()
+);
+alter table public.admins enable row level security;
+
+create or replace function public.is_admin()
+returns boolean language sql security definer stable set search_path = public as $$
+  select exists (select 1 from public.admins where user_id = auth.uid());
+$$;
+
+-- 2. Profil Utama (Singleton: hanya 1 baris id = 1)
+create table public.profile (
+  id smallint primary key default 1 check (id = 1),
+  full_name text not null,
+  role_id text not null,
+  role_en text not null,
+  headline_id text not null,
+  headline_en text not null,
+  bio_id text not null,
+  bio_en text not null,
+  avatar_url text,
+  avatar_path text,
+  is_available boolean default true,
+  email text,
+  whatsapp text,
+  github_url text,
+  linkedin_url text,
+  cv_url text,
+  updated_at timestamptz default now()
+);
+
+-- 3. Kartu DISEMATKAN (Layanan / Keunggulan Bernomor Biru)
+create table public.pinned_items (
+  id uuid primary key default gen_random_uuid(),
+  sort_order int not null default 1,
+  title_id text not null,
+  title_en text not null,
+  desc_id text not null,
+  desc_en text not null
+);
+
+-- 4. Proyek Portofolio (Scroll Snap Carousel & Bottom Sheet Detail)
+create table public.projects (
+  id uuid primary key default gen_random_uuid(),
+  slug text unique not null,
+  sort_order int not null default 1,
+  is_featured boolean default true,
+  is_published boolean default true,
+  cover_url text,
+  cover_path text,
+  title_id text not null,
+  title_en text not null,
+  summary_id text not null,
+  summary_en text not null,
+  case_study_id text,
+  case_study_en text,
+  tech_stack text[] default '{}',
+  live_url text,
+  repo_url text,
+  created_at timestamptz default now()
+);
+
+-- 5. Feed Update / Testimoni (Swipe to Dismiss)
+create table public.updates_feed (
+  id uuid primary key default gen_random_uuid(),
+  badge_type text default 'update',
+  author_name text,
+  content_id text not null,
+  content_en text not null,
+  is_active boolean default true,
+  created_at timestamptz default now()
+);
+
+-- 6. Pesan Masuk dari Quick Message Bar
+create table public.messages (
+  id uuid primary key default gen_random_uuid(),
+  sender_name text not null,
+  sender_contact text not null,
+  body text not null,
+  is_read boolean default false,
+  created_at timestamptz default now()
+);
+
+-- Aktifkan Row Level Security di semua tabel
+alter table public.profile enable row level security;
+alter table public.pinned_items enable row level security;
+alter table public.projects enable row level security;
+alter table public.updates_feed enable row level security;
+alter table public.messages enable row level security;
+
+-- Kebijakan Baca Publik
+create policy "public_read_profile" on public.profile for select using (true);
+create policy "public_read_pinned" on public.pinned_items for select using (true);
+create policy "public_read_projects" on public.projects for select using (is_published = true or public.is_admin());
+create policy "public_read_updates" on public.updates_feed for select using (is_active = true or public.is_admin());
+
+-- Pesan: pengunjung hanya boleh mengirim (tidak bisa baca pesan klien lain)
+create policy "public_insert_messages" on public.messages for insert with check (true);
+
+-- Kebijakan Kelola Penuh Khusus Admin Pemilik
+create policy "admin_all_profile" on public.profile for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "admin_all_pinned" on public.pinned_items for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "admin_all_projects" on public.projects for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "admin_all_updates" on public.updates_feed for all to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "admin_all_messages" on public.messages for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- Storage Buckets (avatars & projects):
+-- Buat bucket publik "avatars" dan "projects" di Supabase Storage, lalu beri policy:
+-- SELECT: public | INSERT, UPDATE, DELETE: hanya authenticated dengan public.is_admin() = true.
+
+
+================================================================================
+8. PROMPT MASTER SIAP TEMPEL KE GOOGLE AI STUDIO (MODE BUILD/APP)
+================================================================================
+
+=== MASTER BLUEPRINT: PORTFOLIOCRAFT (MOBILE-FIRST BILINGUAL PORTFOLIO + SOFT CMS) ===
+
+ROLE:
+Act as a Senior Frontend Architect & UI/UX Engineer. Build a complete, clean, production-ready React + Vite + TypeScript + Tailwind CSS web application for a Vibe Coder / AI-Assisted Web Developer portfolio, designed for seamless preview in Google AI Studio and clean GitHub repository deployment.
+
+1. TECH STACK & DEPENDENCIES
+- React + Vite + TypeScript
+- Tailwind CSS (CSS variables for multi-theme switching)
+- Framer Motion (mobile spring animations, drag gestures, layoutId active indicators)
+- Lucide React (thin, clean strokeWeight 1.5–1.75 icons)
+- React Router DOM (routes: /, /admin/login, /admin)
+- @supabase/supabase-js (optional real backend; falls back gracefully to LocalStorage demo mode when env vars are missing)
+- Zod (form validation)
+
+2. DESIGN SYSTEM: SOFT ELEGANT DASHBOARD & MULTI-THEME PUBLIC SITE
+Load Google Fonts: "Plus Jakarta Sans" (500,600,700), "Inter" (400,500,600), "JetBrains Mono" (400,500), and "Instrument Serif" (italic, optional subtle hero accent).
+
+A. Admin Dashboard Style (Soft, Calm, Airy):
+- Default: "soft-light" -> Canvas #F6F7FB | Card #FFFFFF | Subtle #F1F3F9 | Border #E6E9F2 | Accent #637AE8 (tint #EEF1FD) | Text #1E2433 / #556077 / #8B95AB | Pastel badges: Mint (#E7F6EF/#1F7A58), Amber (#FDF4E4/#9C6719), Rose (#FDEEEE/#B2454C) | rounded-2xl | soft shadow.
+- Optional toggle: "soft-dark" -> Canvas #12151E | Card #191D29 | Border #272D3F | Accent #8EA1FA | Text #EDF0F7 / #B0B8CB.
+
+B. Public Portfolio Themes (toggleable in Sticky Header):
+- "navy" (default): deep navy radial glow (#040812 -> #0A1633 -> #122759) + glassmorphism cards + #5B7CFA accent.
+- "black" (True OLED Black Mode): #000000 background, rgba(12,14,20,0.88) cards, hairline border, #7088F5 glow.
+- "light" (Soft Pearl Light): mirrors the soft light dashboard palette.
+
+3. BILINGUAL SYSTEM (ID | EN)
+- Static UI labels in src/i18n/id.json and src/i18n/en.json.
+- Toggle "ID | EN" in both Public Sticky Header and Admin Top Bar.
+- All dynamic records store paired fields (*_id and *_en) with fallback *_en -> *_id.
+
+4. CLIENT-FACING SEED COPYWRITING (VIBE CODER / AI WEB BUILDER)
+Seed realistic bilingual starter data in src/data/seed.ts:
+- Hero ID: "Ubah Ide Bisnis Jadi Website Siap Pakai—Lebih Cepat & Terukur."
+- Hero EN: "Turn Ideas Into Launch-Ready Websites—Faster & Built to Scale."
+- Pinned Card ("DISEMATKAN" / "FEATURED") 2-column grid with numbered soft-blue badges 1–6:
+  1) Website Company & Portofolio / Company & Portfolio Sites
+  2) Aplikasi Web & Dashboard / Web Apps & Dashboards
+  3) Prototype Cepat (MVP) / Rapid MVP Prototyping
+  4) Optimasi Mobile-First / Mobile-First UX
+  5) Integrasi AI & Otomasi / AI & Automation
+  6) Kode Bersih & Aman / Clean & Secure Code
+- Seed 3 sample projects with bilingual summary, case study, tech stack, and 2 updates/testimonials.
+
+5. ALL 8 MOBILE-FIRST INTERACTIVE EFFECTS
+1) Sticky header (glass blur on scroll >24px, avatar, availability dot, ID|EN, Theme toggle)
+2) Bottom navigation (max 5 tabs, Framer Motion layoutId active indicator, safe-area inset)
+3) Scroll snap (horizontal project carousel with 15% peek, desktop grid)
+4) Bottom sheet (spring drawer with pill grabber handle & drag-to-close)
+5) Swipe to dismiss (drag="x" >35% threshold with smooth fade & collapse)
+6) Pull to refresh (scrollTop === 0, rubber-band indicator, overscroll-behavior-y: contain)
+7) Skeleton loading (diagonal shimmer placeholders while filtering, switching locale, or uploading)
+8) Floating action btn (circular soft-glow button positioned cleanly above bottom nav)
+Include recessed Quick Message Bar above footer with hidden honeypot field saving directly to Admin Inbox.
+
+6. PHOTO UPLOAD & EDITABLE PROFILE DATA
+- Client-side 1:1 center crop + Canvas WebP compression (<150KB, max 5MB raw JPG/PNG/WebP).
+- Bilingual profile fields, availability toggle, social links.
+- Demo Mode persists everything (including avatar dataURL) in LocalStorage with a "Reset Demo Data" button.
+- Supabase Mode uploads WebP to "avatars" bucket with unique timestamp filename and deletes old file after update.
+- Fallback: refined gradient circle with user initials when no avatar is uploaded.
+
+7. ADMIN LOGIN & DASHBOARD (/admin/login & /admin)
+- Subtle small lock icon link in public footer (keep hero clean).
+- Soft-centered login page; show demo credential hint ONLY when in Demo Mode.
+- Protected Soft Dashboard with KPI strip + 4 tabs:
+  1) Profil & Foto (avatar uploader/cropper + bilingual profile form)
+  2) Sorotan (CRUD 6 numbered cards)
+  3) Proyek (CRUD, Published/Draft pills, cover upload, bilingual case study, tech stack tags)
+  4) Update & Pesan Masuk (Mark Read / Delete, Swipe to Dismiss on mobile)
+
+8. REPOSITORY HYGIENE
+Generate .env.example, .gitignore, vercel.json (SPA rewrite to /index.html), and README.md.
+STRICT RULES:
+- Never hardcode secrets or Supabase service_role keys in frontend code.
+- Only read import.meta.env.VITE_* variables.
+- Animate only transform/opacity and respect prefers-reduced-motion.
+- Clean modular TypeScript with zero console errors and zero broken routes.
+
+
+================================================================================
+9. CHECKLIST AMAN SEBELUM UPLOAD KE GITHUB & DEPLOY
+================================================================================
+[ ] Pastikan .env dan .env.local ada di .gitignore (yang di-push hanya .env.example).
+[ ] Pastikan tidak ada Supabase service_role key di kode frontend.
+[ ] Pastikan vercel.json (atau _redirects) ada agar refresh di /admin tidak error 404.
+[ ] Buat 1 akun admin di Supabase Dashboard, daftarkan user_id ke public.admins,
+    lalu matikan "Enable sign ups" publik sebelum web dibagikan ke klien.
+[ ] Uji Black Mode di layar HP AMOLED, uji toggle ID | EN, dan uji upload foto profil WebP.
+================================================================================
